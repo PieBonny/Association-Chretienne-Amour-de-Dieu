@@ -1,0 +1,54 @@
+# ACAD – Tous les fichiers cohérents depuis la racine (config, database, bootstrap)
+
+# Bloquer l'accès aux fichiers sensibles (.env)
+<Files ".env">
+    Require all denied
+</Files>
+
+# robots.txt dynamique (Sitemap avec APP_URL) – décommenter si vous utilisez robots.php
+# RewriteEngine On
+# RewriteRule ^robots\.txt$ robots.php [L]
+
+# Redirections douces : anciens chemins config/ vers racine (optionnel, les stubs config/*.php suffisent)
+# RewriteEngine On
+# RewriteRule ^config/config\.php$ /config.php [L]
+# RewriteRule ^config/database\.php$ /database.php [L]
+
+# Augmenter la limite de mémoire PHP
+php_value memory_limit 256M
+php_value max_execution_time 300
+php_value max_input_time 300
+php_value post_max_size 50M
+php_value upload_max_filesize 50M
+
+# Compression pour réduire la taille des réponses
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Cache pour les fichiers statiques (Expires + Cache-Control)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|jpe?g|png|gif|ico|woff2?|ttf|svg)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>
+
+# Protection des fichiers de développement et de diagnostic
+# En production : accès refusé. En développement : localhost uniquement.
+<FilesMatch "^(verify_login|reset_passwords|migrate_passwords|create_admin|repair_database|setup_database|reset_install|check_db)\.php$">
+    <If "%{ENV:APP_ENV} == 'production'">
+        Require all denied
+    </If>
+    <If "%{ENV:APP_ENV} != 'production'">
+        Require ip 127.0.0.1
+        Require ip ::1
+    </If>
+</FilesMatch>

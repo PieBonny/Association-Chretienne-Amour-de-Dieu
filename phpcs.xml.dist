@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<ruleset name="ACAD">
+  <description>PHP_CodeSniffer – ACAD (optionnel). Install: composer require --dev squizlabs/php_codesniffer</description>
+  <file>.</file>
+  <exclude-pattern>*/vendor/*</exclude-pattern>
+  <exclude-pattern>*/node_modules/*</exclude-pattern>
+  <arg name="extensions" value="php"/>
+  <arg value="sp"/>
+  <rule ref="Generic.Files.LineLength">
+    <properties>
+      <property name="lineLimit" value="180"/>
+    </properties>
+  </rule>
+</ruleset>

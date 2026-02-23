@@ -1,0 +1,69 @@
+# Environnement (garder env.example comme modèle)
+.env
+.env.local
+.env.*.local
+
+# Dépendances
+vendor/
+node_modules/
+
+# Uploads : contenu uniquement (conserver .htaccess)
+uploads/profile_photos/*
+uploads/profiles/*
+uploads/slider/*
+!uploads/profile_photos/.gitkeep
+!uploads/profiles/.gitkeep
+!uploads/slider/.gitkeep
+!uploads/.htaccess
+!uploads/*/.htaccess
+
+# Cache
+cache/*.cache
+!cache/.htaccess
+!cache/.gitkeep
+
+# Logs
+logs/*.log
+!logs/.htaccess
+!logs/.gitkeep
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Build / artefacts
+*.map
+*.min.js.map
+
+# Backups BDD (ne pas versionner les dumps SQL)
+backups/*.sql
+!backups/.gitkeep
+
+# Rapports générés (données, pas le code)
+reports/*.excel
+reports/*.xlsx
+reports/*.pdf
+reports/*.csv
+!reports/.htaccess
+!reports/*.php
+
+# Composer
+composer.phar
+# composer.lock est versionné pour déploiements reproductibles (composer install --no-dev)
+
+# Fichiers sensibles (ne jamais committer)
+*.pem
+*.key
+.env.production
+.env.*.production
+
+# Netlify (si utilisé pour landing ou CI)
+.netlify/
+
+# Tests / couverture
+coverage/
+.phpunit.result.cache

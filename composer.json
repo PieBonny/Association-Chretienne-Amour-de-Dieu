@@ -1,0 +1,12 @@
+{
+  "require": {
+    "stripe/stripe-php": "^13.0",
+    "tecnickcom/tcpdf": "^6.6",
+    "phpoffice/phpspreadsheet": "^1.29",
+    "mpdf/mpdf": "^8.1",
+    "robthree/twofactorauth": "^3.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^9.5"
+  }
+}

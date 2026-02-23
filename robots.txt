@@ -1,0 +1,19 @@
+# ACAD Association - robots.txt
+# Indiquez aux moteurs de recherche quelles pages indexer.
+
+User-agent: *
+Allow: /
+
+# Espace membre et zones privées (ne pas indexer)
+Disallow: /dashboard.php
+Disallow: /logout.php
+Disallow: /modules/
+Disallow: /includes/
+Disallow: /api/
+
+# Fichiers sensibles (déjà protégés par .htaccess)
+Disallow: /config.php
+Disallow: /.env
+
+# Sitemap : en production, décommenter la ligne ci-dessous et remplacer par votre URL réelle
+# Sitemap: https://www.votredomaine.com/sitemap.php
